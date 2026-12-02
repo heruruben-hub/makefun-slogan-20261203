@@ -14,6 +14,8 @@ def main() -> None:
         raise ValueError("Entry must be a single line")
     if "#" in ENTRY:
         raise ValueError("Entry must not contain a hashtag")
+    if "USDC" not in ENTRY:
+        raise ValueError("Entry must mention USDC")
 
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
